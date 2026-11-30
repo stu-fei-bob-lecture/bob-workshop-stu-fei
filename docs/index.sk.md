@@ -5,13 +5,18 @@ Vitajte na praktickej prednáške **IBM Bob** na STU FEI! Toto je váš kompletn
 !!! tip "Pred prednáškou"
     Budeme radi, ak si pred prednáškou nájdete chvíľku a prejdete stránku [Príprava](setup.md). Ďakujeme!
 
+<figure markdown="span">
+  ![QR kód na otvorenie tejto stránky](assets/qr-workshop-sk.svg){ width="200" }
+  <figcaption>Naskenujte a otvorte túto stránku</figcaption>
+</figure>
+
 ## Priebeh prednášky (90 minút)
 
 | Časť | Čas | Čo sa deje |
 |---|---|---|
 | Prednáška | cca 30 min | Úvod do IBM Bob |
 | Praktická časť (voliteľné) | cca 60 min | Spoločne začneme prvým labom z úrovne 🟢 Beginner. V ostatných môžete pokračovať vlastným tempom — otázky sú vítané. |
-| Potom (voliteľné) | samostatne | Zvyšné laby môžete dokončiť doma. |
+| Potom (voliteľné) | samostatne | Ďalšie laby si môžete podľa záujmu vyskúšať aj doma. |
 
 ---
 

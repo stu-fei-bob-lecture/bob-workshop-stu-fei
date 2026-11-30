@@ -8,7 +8,7 @@ Welcome to the **IBM Bob Hands-On Lecture** at STU FEI! This is your complete gu
 |---|---|---|
 | Lecture | ~30 min | Introduction to IBM Bob |
 | Hands-on part (optional) | ~60 min | We start together with the first lab of the 🟢 Beginner track. You can continue with the rest at your own pace — questions are welcome. |
-| Afterwards (optional) | on your own | You can finish the remaining labs at home. |
+| Afterwards (optional) | on your own | You can also try the other labs at home, if you are interested. |
 
 ---
 

@@ -1,6 +1,6 @@
 # STU FEI — Beginner Track
 
-Tri laby · spolu ~70 minút · Predchádzajúca skúsenosť s Bobom nie je potrebná
+Päť labov · spolu ~120 minút · Predchádzajúca skúsenosť s Bobom nie je potrebná
 
 ---
 
@@ -9,20 +9,19 @@ Tri laby · spolu ~70 minút · Predchádzajúca skúsenosť s Bobom nie je potr
 | # | Lab | Čas | Cieľ |
 |---|---|---|---|
 | B1 | **Preskúmajte režimy a vytvorte uvítaciu aplikáciu STU FEI** | 25 min | Spoznajte tri režimy Boba vytvorením uvítacej stránky s konfetami |
-| B2 | **Pripojte a rozšírte Galaxium Travels: lety s prestupmi** | 25 min | Pridajte skutočnú funkciu do full-stack aplikácie postupom Ask → Plan → Agent |
-| B3 | **Výber dátumu, zoradenie podľa ceny a rezervačný agent** | 20 min | Tri rýchle vylepšenia, v ktorých Bob rieši UI, logiku a simulovanú AI |
+| B2 | **Vytvorte kvíz STU FEI: naučte sa písať dobré prompty** | 25 min | Naučte sa písať jasné prompty a vylepšovať aplikáciu po malých krokoch — bez inštalácie |
+| B3 | **Vytvorte graf štúdia s npm: prvý projekt s balíčkami** | 25 min | Nainštalujte hotovú knižnicu pomocou npm a spustite lokálny projekt s Vite |
+| B4 | **Pripojte a rozšírte Galaxium Travels: lety s prestupmi** | 25 min | Pridajte skutočnú funkciu do full-stack aplikácie postupom Ask → Plan → Agent |
+| B5 | **Výber dátumu, zoradenie podľa ceny a rezervačný agent** | 20 min | Tri rýchle vylepšenia, v ktorých Bob rieši UI, logiku a simulovanú AI |
 
 !!! tip "Ako používať túto príručku"
-    Každý lab nadväzuje na predchádzajúce. Absolvujte ich v poradí. Každý blok s promptom si môžete skopírovať — kliknite na ikonu kopírovania v pravom hornom rohu ľubovoľného bloku kódu.
+    Laby B1–B3 sú jednoduchšie, B4–B5 o niečo náročnejšie. Môžete ich prejsť postupne, alebo si vybrať tie, s ktorými sa cítite najlepšie. Ak vám niektorý lab príde príliš jednoduchý, môžete ho preskočiť. Každý blok s promptom si môžete skopírovať — kliknite na ikonu kopírovania v pravom hornom rohu ľubovoľného bloku kódu.
 
 ---
 
 ## Požiadavky
 
-- [ ] Nainštalovaný a prihlásený **IBM Bob IDE** — stiahnite si ho z [bob.ibm.com/download](https://bob.ibm.com/download) (samostatná aplikácia, nie rozšírenie pre VS Code), alebo **Bob Shell**, ak preferujete terminál (`curl -fsSL https://bob.ibm.com/download/bobshell.sh | bash`) — podrobnosti nájdete v časti [Príprava](../setup.md)
-- [ ] Nainštalovaný Node.js 20 LTS
-- [ ] Nainštalovaný Git
-- [ ] Repozitár Galaxium Travels dostupný v `galaxium-travels/` (je súčasťou repozitára workshopu — samostatné klonovanie nie je potrebné)
+- [ ] Nainštalovaný a prihlásený **IBM Bob IDE** — stiahnite si ho z [bob.ibm.com/download](https://bob.ibm.com/download) — podrobnosti nájdete v časti [Príprava](../setup.md)
 
 ---
 
@@ -56,13 +55,23 @@ Použitie správneho režimu pre každú fázu robí kroky Boba **predvídateľn
 
 1. Vytvorte na svojom počítači nový prázdny priečinok (napr. `stu-fei-welcome`)
 2. Spustite **IBM Bob** a otvorte tento priečinok ako svoj projekt (**File → Open Folder…**, vyberte priečinok)
-3. Vyberte režim **Ask**
-4. Odošlite tento prompt:
 
-```
-Aké sú tri vstavané režimy Boba, aké nástroje každý z nich povoľuje
-a kedy mám ktorý použiť?
-```
+    !!! info "Zobrazil sa „Restricted Mode“ alebo otázka, či dôverujete autorom súborov?"
+        Bob môže po otvorení priečinka zobraziť hore pruh **Restricted Mode is intended for safe code browsing. Trust this folder to enable all features.** alebo okno s otázkou, či dôverujete autorom súborov. V Restricted Mode sú niektoré funkcie vypnuté, preto priečinok odblokujte:
+
+        - v okne s otázkou vyberte **Yes, I trust the authors**
+        - alebo v hornom pruhu kliknite na **Manage**, v okne **Workspace Trust** kliknite na **Trust** (alebo stlačte `⌘` + `Enter`)
+
+        Je to váš vlastný priečinok, ktorý ste práve vytvorili, takže mu môžete dôverovať. Dôverujte len priečinkom, ktorých pôvod poznáte.
+
+3. Chat s Bobom je zvyčajne otvorený hneď po spustení — je to panel na pravej strane okna s poľom na zadávanie správ dole. Ak ho nevidíte, kliknite na ikonu Boba vedľa navigačného panela alebo použite skratku `Option + Command + B` (macOS) / `Ctrl + Alt + B` (Windows, Linux).
+4. Vyberte režim **Ask** — výber režimu je na tlačidle **+** pod poľom na zadávanie správ. Režim môžete prepnúť aj skratkou `⌘` + `.` (macOS) alebo `Ctrl` + `.` (Windows, Linux).
+5. Odošlite tento prompt:
+
+    ```
+    Aké sú tri vstavané režimy Boba, aké nástroje každý z nich povoľuje
+    a kedy mám ktorý použiť?
+    ```
 
 **Pozorujte:** Bob poskytne jasnú odpoveď, ale nemôže vytvárať súbory ani spúšťať príkazy.
 Režim Ask je zámerne len na čítanie — ideálny na otázky a skúmanie.
@@ -72,22 +81,24 @@ Režim Ask je zámerne len na čítanie — ideálny na otázky a skúmanie.
 
 ### Krok 2 — Režim Plan: navrhnite aplikáciu
 
-1. V bočnom paneli prepnite na režim **Plan**
+1. Na tlačidle **+** pod poľom na zadávanie správ prepnite na režim **Plan**
 2. Odošlite tento prompt:
 
-```
-Naplánuj aplikáciu v React + Vite s názvom "STU FEI Welcome".
-Mala by zobrazovať celoobrazovkovú uvítaciu stránku s:
-- Pozadím v modrej farbe IBM Bob (#0f62fe)
-- Bielym textom: "Welcome to STU FEI"
-- Podnadpisom: "Powered by IBM Bob"
-- Výbuchom konfiet po načítaní stránky
+    ```
+    Naplánuj jednoduchú webovú stránku s názvom "STU FEI Welcome" v jedinom súbore index.html.
+    Mala by zobrazovať celoobrazovkovú uvítaciu stránku s:
+    - Pozadím v modrej farbe IBM Bob (#0f62fe)
+    - Bielym textom: "Welcome to STU FEI"
+    - Podnadpisom: "Powered by IBM Bob"
+    - Výbuchom konfiet po načítaní stránky
 
-Konfety musia používať iba CSS keyframe animácie a čistý JS (vanilla JS) — žiadne npm balíky.
-Priprav zoznam komponentov, prístup k CSS animáciám a štruktúru súborov.
-```
+    Konfety musia používať iba CSS keyframe animácie a niekoľko riadkov čistého JavaScriptu —
+    žiadne knižnice, žiadna inštalácia. Všetko zostane v tomto jednom súbore. Priprav zoznam častí stránky, prístup k CSS animáciám a spôsob organizácie súboru.
+    ```
 
-**Pozorujte:** Bob vytvorí podrobný plán — názvy komponentov, stratégiu CSS, strom súborov. Režim Plan vie navrhovať, ale nie implementovať.
+3. Ak Bob požiada o povolenie (napríklad na zapísanie plánu do súboru), kliknite na **Approve** a schváľte zmenu
+
+**Pozorujte:** Bob vytvorí podrobný plán — časti stránky, stratégiu CSS, štruktúru súboru. Režim Plan vie navrhovať, ale nie implementovať.
 
 !!! info "Plan = návrh bez vedľajších účinkov"
     Režim Plan môže čítať súbory a zapisovať dokumentáciu (napr. poznámky k plánu alebo súbory `.md`), ale nemôže spúšťať príkazy shellu ani meniť zdrojový kód. Použite ho na spoločný návrh s Bobom ešte pred samotnou implementáciou. Dobrý prompt na plánovanie vás ušetrí nákladných zmien smeru uprostred práce.
@@ -100,44 +111,54 @@ Priprav zoznam komponentov, prístup k CSS animáciám a štruktúru súborov.
 1. Prepnite na režim **Agent**
 2. Odošlite tento prompt:
 
-```
-Implementuj plán, ktorý si práve navrhol.
-Vytvor kostru aplikácie Vite + React, vytvor komponent WelcomeScreen,
-použi modrú farebnú schému IBM Bob a implementuj konfety
-pomocou CSS keyframe animácií na náhodne umiestnených elementoch <span>,
-ktoré vytvorí malá pomocná funkcia vo vanilla JS (žiadne npm balíky).
-```
+    ```
+    Implementuj plán, ktorý si práve navrhol.
+    Vytvor jediný súbor index.html s modrou farebnou schémou IBM Bob,
+    uvítacím textom a konfetami: približne 40 náhodne zafarbených
+    a umiestnených elementov <span> animovaných pomocou CSS keyframes,
+    ktoré vytvorí niekoľko riadkov čistého JavaScriptu. Žiadne knižnice, žiadna inštalácia.
+    ```
+
+3. Bob požiada o povolenie na vytvorenie súboru — kliknite na **Approve** a schváľte zmenu
 
 **Pozorujte:**
 
-- Bob spustí `npm create vite` a nainštaluje závislosti
-- Vytvorí `src/WelcomeScreen.tsx` s uvítacím rozložením
-- Vytvorí `src/confetti.ts` — generuje ~40 elementov `<span>` s náhodnými farbami, pozíciami, rotáciou a postupne oneskorenými CSS animáciami
-- Pridá CSS konfiet do `src/index.css`
+- Bob vytvorí v priečinku jeden súbor, `index.html`
+- Obsahuje uvítacie rozloženie, CSS animáciu konfiet a niekoľko riadkov JavaScriptu, ktoré vygenerujú ~40 elementov `<span>` s náhodnými farbami, pozíciami, rotáciou a postupne oneskorenými animáciami
 
-!!! tip "Skontrolujte volania nástrojov Boba pred schválením"
-    Bob si pred spustením príkazov ako `npm create vite` vyžiada povolenie. **Prečítajte si navrhovaný príkaz skôr, než kliknete na Approve.** Je to najbezpečnejší návyk: rozumieť tomu, čo Bob v každom kroku robí. Navrhovaný príkaz môžete pred schválením aj upraviť.
+!!! tip "Ručné schvaľovanie, alebo automatické schvaľovanie úprav?"
+    Bob pred vytvorením súborov požiada o povolenie. Môžete si vybrať, ako postupovať:
+
+    **Ručné schvaľovanie** (predvolené) — pred každou akciou kliknete na **Approve**.
+
+    - ✅ Vidíte presne, čo Bob robí, a učíte sa z toho
+    - ✅ Navrhovanú akciu môžete pred schválením upraviť alebo zamietnuť
+    - ❌ Je to pomalšie — pri každej úprave musíte čakať a klikať
+
+    **Automatické schvaľovanie úprav** — v nastaveniach Boba zapnete auto-approve pre **Edit files**.
+
+    - ✅ Bob súbory vytvára a upravuje plynulo, bez čakania na vaše kliknutie
+    - ❌ Máte menšiu kontrolu nad zmenami, čo môže viesť k nečakaným úpravám a strate údajov, ak nemáte backup alebo verziovanie (napr. Git)
 
 ### Krok 4 — Spustite ju
 
-```bash
-npm run dev
-```
+V zozname súborov (panel **Explorer** na ľavej strane okna Bob, kde vidíte súbory otvoreného priečinka; otvoríte ho ikonou súborov v hornej časti bočného panela) kliknite pravým tlačidlom na `index.html` a vyberte **Open in Integrated Browser** — stránka sa otvorí priamo v Bob a po načítaní by mali vybuchnúť konfety. Ak ich chcete vidieť znova, obnovte stránku tlačidlom refresh (↻) v hornej časti prehliadača.
 
-Otvorte `http://localhost:5173` — po načítaní by mali vybuchnúť konfety.
+!!! tip "Radšej vlastný prehliadač?"
+    Kliknite pravým tlačidlom na `index.html`, vyberte **Copy Path** a vložte cestu ako odkaz do panela s adresou vo svojom prehliadači (napr. `file:///cesta/k/index.html`).
 
 !!! tip "Konfety sa neobjavili?"
-    Požiadajte Boba v režime Agent: `"Konfety sa nezobrazujú — skontroluj confetti.ts a či sa zhodujú názvy CSS animácií."`
+    Požiadajte Boba v režime Agent: `"Konfety sa nezobrazujú — skontroluj index.html a či sa zhodujú názvy CSS animácií."`
 
     **Toto je bežný iteratívny vývoj.** Prvé spustenia málokedy fungujú dokonale. Bob prečíta chybu, diagnostikuje ju a opraví — často jednou správou. Postup je: spustiť → pozorovať → vrátiť chybu Bobovi → opakovať.
 
 ### Krok 5 — Reflexia: začnite novú úlohu
 
-Prepnite späť na režim **Ask**, kliknutím na **+ New task** začnite novú konverzáciu a odošlite:
+Prepnite späť na režim **Ask**, kliknutím na tlačidlo **+ New task** v hornej časti chatu začnite novú konverzáciu a odošlite:
 
 ```
-Čo by sa stalo, keby som sa pokúsil spustiť npm install
-v režime Ask alebo Plan?
+Čo by sa stalo, keby som vás požiadal o vytvorenie alebo úpravu
+súboru v režime Ask namiesto režimu Agent?
 ```
 
 !!! info "Prečo začať novú úlohu?"
@@ -147,7 +168,283 @@ v režime Ask alebo Plan?
 
 ---
 
-## Lab B2 — Pripojte a rozšírte Galaxium Travels: lety s prestupmi
+## Lab B2 — Vytvorte kvíz STU FEI: naučte sa písať dobré prompty
+
+**25 minút** · Skúsenosť s programovaním nie je potrebná
+
+### Čo sa naučíte
+
+V Labe B1 ste sa naučili, **ktorý režim použiť**. V tomto labe sa naučíte, **ako sa s Bobom rozprávať**. Vytvoríte malú webovú stránku s kvízom — jeden súbor, ktorý otvoríte dvojklikom — a zistíte, že kvalita výsledku závisí najmä od kvality vášho promptu.
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1a56db', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#1a56db', 'lineColor': '#6b7280', 'mainBkg': '#1a56db', 'nodeBorder': '#1a56db', 'clusterBkg': '#1e3a5f', 'titleColor': '#ffffff', 'edgeLabelBackground': 'transparent'}}}%%
+flowchart LR
+    A["🔍 Režim Ask\nNaučte sa recept na prompt"] --> G["⚙️ Režim Agent\nVytvorte kvíz"] --> I["🔁 Režim Agent\nVylepšujte ho po malých krokoch"] --> E["🔍 Režim Ask\nPochopte, čo Bob napísal"]
+    classDef node fill:#1a56db,color:#fff,stroke:#1a56db
+    class A,G,I,E node
+```
+
+### Prečo na prompte tak záleží?
+
+Bob nevie čítať myšlienky. Ak napíšete *„urob kvíz“*, Bob musí hádať tému, počet otázok, vzhľad aj technológiu — a každý tip môže byť nesprávny. Dobrý prompt odpovedá na štyri jednoduché otázky:
+
+| Časť | Na čo odpovedá | Príklad |
+|---|---|---|
+| **Cieľ** | Čo chcem? | Webovú stránku s kvízom |
+| **Obsah** | Čo má byť vnútri? | 5 otázok o režimoch Boba, 3 odpovede ku každej |
+| **Vzhľad** | Ako to má vyzerať? | Modré pozadie `#0f62fe`, biely text, veľké tlačidlá |
+| **Obmedzenia** | Čo Bob *nesmie* robiť? | Iba jeden súbor, žiadne knižnice, bez internetu |
+
+### Krok 1 — Režim Ask: naučte sa recept
+
+1. Vytvorte na svojom počítači nový prázdny priečinok (napr. `stu-fei-quiz`)
+2. Otvorte ho v **IBM Bob** (**File → Open Folder…**). Ak sa zobrazí Restricted Mode, kliknite na **Trust** (pozrite Lab B1, krok 1)
+3. V chate s Bobom (panel na pravej strane okna s poľom na zadávanie správ) vyberte na tlačidle **+** pod týmto poľom režim **Ask** a odošlite:
+
+```
+Nikdy som neprogramoval. Vysvetli jednoduchými slovami, čo robí dobrý prompt
+pre AI asistenta na programovanie. Daj mi krátky recept, ktorý môžem
+opakovane používať, spolu s jedným príkladom pre webovú stránku.
+```
+
+**Pozorujte:** Bob vysvetlí myšlienku bežným jazykom a nič nezapíše na disk — režim Ask je len na čítanie.
+
+### Krok 2 — Režim Agent: vytvorte kvíz
+
+1. Prepnite na režim **Agent**
+2. Odošlite tento prompt — všimnite si, že obsahuje všetky štyri časti receptu:
+
+```
+Vytvor webovú stránku s kvízom v jedinom súbore s názvom index.html.
+
+Obsah: 5 otázok s výberom odpovede o IBM Bob podľa toho, čo som sa práve
+naučil (režimy Ask, Plan a Agent a čo každý z nich dokáže).
+Každá otázka má 3 odpovede a presne jedna je správna.
+Zobrazuj jednu otázku naraz a tlačidlo "Ďalej".
+Na konci zobraz skóre, napríklad "Získali ste 4 z 5 bodov".
+
+Vzhľad: na celú obrazovku, farba pozadia #0f62fe, biely text, veľké
+zaoblené tlačidlá s odpoveďami, vycentrované rozloženie, ktoré funguje aj na telefóne.
+
+Jazyk: všetky texty v kvíze (otázky, odpovede, tlačidlá, skóre) napíš po slovensky.
+
+Obmedzenia: všetko (HTML, CSS aj JavaScript) v tomto jednom súbore.
+Žiadne externé knižnice a žiadne pripojenie na internet.
+```
+
+**Pozorujte:**
+
+- Bob vytvorí jeden súbor, `index.html`
+- Obsahuje otázky, štýly a malú časť logiky, ktorá počíta vaše skóre
+- Bob si môže vyžiadať povolenie na vytvorenie súboru — **prečítajte si žiadosť a potom kliknite na Approve**
+
+!!! tip "Jeden súbor, žiadna inštalácia"
+    Keďže prompt hovoril *jeden súbor, žiadne knižnice*, nie je čo inštalovať. Je to dobrý príklad, ako vám **obmedzenie** uľahčí život — bez neho by Bob mohol vytvoriť celý projekt s `npm`.
+
+### Krok 3 — Otvorte ho v prehliadači
+
+V zozname súborov (panel **Explorer** na ľavej strane okna Bob) kliknite pravým tlačidlom na `index.html` a vyberte **Open in Integrated Browser**. Prejdite si kvíz. Ak chcete použiť vlastný prehliadač, vyberte **Copy Path** a vložte cestu ako odkaz do panela s adresou (napr. `file:///cesta/k/index.html`).
+
+!!! tip "Niečo nefunguje?"
+    Nepanikárte a nesnažte sa opraviť kód sami. Popíšte Bobovi v režime Agent bežnými slovami, čo vidíte, napríklad:
+    `"Keď kliknem na odpoveď, nič sa nestane. Oprav to, prosím."`
+    Postup je rovnaký ako v Labe B1: **spustiť → pozorovať → povedať Bobovi → opakovať**.
+
+### Krok 4 — Vylepšujte ho po malých krokoch
+
+Každý z troch promptov nižšie odošlite samostatne, potom obnovte stránku tlačidlom refresh (↻) v hornej časti prehliadača a skontrolujte výsledok ešte pred odoslaním ďalšieho.
+
+**Vylepšenie 1 — okamžitá spätná väzba:**
+
+```
+Keď kliknem na odpoveď, zafarbi ju na zeleno, ak je správna, a na červeno,
+ak je nesprávna, a správnu odpoveď zároveň zvýrazni zelenou. Ostatné tlačidlá
+zablokuj, kým nekliknem na "Ďalej".
+```
+
+**Vylepšenie 2 — ukazovateľ postupu:**
+
+```
+Pridaj do hornej časti stránky tenký biely ukazovateľ postupu, ktorý sa
+napĺňa, ako prechádzam otázkami. Nad otázku pridaj text "Otázka 2 z 5".
+```
+
+**Vylepšenie 3 — opakovanie:**
+
+```
+Na záverečnú obrazovku pridaj tlačidlo "Skúsiť znova", ktoré kvíz spustí
+odznova a zamieša poradie otázok.
+```
+
+!!! info "Prečo jedna zmena naraz?"
+    Ak v jednom prompte požiadate o desať vecí a niečo sa pokazí, nebudete vedieť, ktorá zmena to spôsobila — a Bob tiež nie. Malé kroky sa ľahko kontrolujú, ľahko opravujú a ľahko vracajú späť. Ak sa vám výsledok nepáči, jednoducho Bobovi napíšte: `"Vráť poslednú zmenu."`
+
+### Krok 5 — Režim Ask: pochopte, čo Bob napísal
+
+Prepnite na režim **Ask**, kliknite na **+ New task** a odošlite:
+
+```
+Otvor @index.html. Vysvetli mi, ako keby som nikdy neprogramoval,
+čo robia tri časti tohto súboru: HTML, CSS a JavaScript.
+Potom mi ukáž, kde je uložený zoznam otázok a ako by som
+sám pridal šiestu otázku.
+```
+
+**Pozorujte:** Bob vás súborom prevedie bežným jazykom. Teraz viete, kde zmeniť otázku — a môžete to urobiť aj ručne, bez Boba.
+
+!!! tip "Použite `@file`, aby ste Bobovi ukázali konkrétny súbor"
+    Zadanie `@` a názvu súboru dá Bobovi presný súbor na prečítanie. Je to rýchlejšie a presnejšie než súbor sami opisovať.
+
+### Krok 6 — Urobte si ho po svojom (bonus, 5 min)
+
+V režime **Agent** začnite ďalšiu **+ New task** a pomocou receptu navrhnite vlastnú zmenu. Napríklad:
+
+```
+Pridaj 3 ďalšie otázky o štúdiu na FEI STU, ktoré napíšem sám.
+Daj ich na koniec zoznamu otázok so zástupným textom,
+ktorý môžem nahradiť.
+```
+
+Alebo zmeňte tému celého kvízu, farby či názov. Použite všetky štyri časti receptu: **Cieľ, Obsah, Vzhľad, Obmedzenia**.
+
+---
+
+
+## Lab B3 — Vytvorte graf štúdia s npm: prvý projekt s balíčkami
+
+**25 minút** · Skúsenosť s programovaním nie je potrebná
+
+### Čo sa naučíte
+
+V Labe B1 a B2 ste vytvorili stránky v jedinom súbore. Skutočné projekty však skoro vždy využívajú **hotové balíčky** od iných vývojárov — a spravuje ich nástroj **npm**. V tomto labe vytvoríte malú aplikáciu „STU FEI Study Hours“: zadáte, koľko hodín ste sa učili v jednotlivé dni týždňa, a stĺpcový graf sa okamžite aktualizuje. Graf nebudete kresliť sami — nainštalujete knižnicu **Chart.js** pomocou npm.
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1a56db', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#1a56db', 'lineColor': '#6b7280', 'mainBkg': '#1a56db', 'nodeBorder': '#1a56db', 'clusterBkg': '#1e3a5f', 'titleColor': '#ffffff', 'edgeLabelBackground': 'transparent'}}}%%
+flowchart LR
+    A["🔍 Režim Ask\nČo je npm?"] --> P["📋 Režim Plan\nNavrhnite aplikáciu"] --> G["⚙️ Režim Agent\nVytvorte ju a nainštalujte balíček"] --> R["▶️ Terminál\nSpustite ju"] --> E["🔍 Režim Ask\nPozrite sa, čo sa nainštalovalo"]
+    classDef node fill:#1a56db,color:#fff,stroke:#1a56db
+    class A,P,G,R,E node
+```
+
+### Slovník: čo je npm?
+
+| Pojem | Jednoducho povedané |
+|---|---|
+| **Node.js** | Program, ktorý dokáže spúšťať JavaScript aj mimo prehliadača. Potrebuje ho npm aj Vite. |
+| **npm** | „Obchod s aplikáciami“ pre kód: jedným príkazom stiahne hotový balíček (napr. Chart.js) do vášho projektu. |
+| **`package.json`** | Zoznam balíčkov, ktoré projekt používa, a príkazov na jeho spustenie. |
+| **`node_modules/`** | Priečinok, do ktorého npm balíčky stiahne. Býva veľký a nikdy sa needituje ručne. |
+| **Vite** | Nástroj, ktorý projekt pripraví a spustí lokálny testovací server (`npm run dev`). |
+
+### Požiadavky
+
+- [ ] Nainštalovaný Node.js 20 LTS — overíte ho príkazom `node --version` v termináli (pozrite si [Príprava](../setup.md#4-dalsie-poziadavky))
+
+### Krok 1 — Režim Ask: pochopte npm
+
+1. Vytvorte na svojom počítači nový prázdny priečinok (napr. `stu-fei-study-chart`)
+2. Otvorte ho v **IBM Bob** (**File → Open Folder…**). Ak sa zobrazí Restricted Mode, kliknite na **Trust** (pozrite Lab B1, krok 1)
+3. V chate s Bobom (panel na pravej strane okna s poľom na zadávanie správ) vyberte na tlačidle **+** pod týmto poľom režim **Ask** a odošlite:
+
+```
+Nikdy som neprogramoval. Vysvetli jednoduchými slovami, čo je npm,
+na čo slúži súbor package.json a priečinok node_modules a čo robí
+nástroj Vite. Použi jedno prirovnanie z bežného života.
+```
+
+**Pozorujte:** Bob vysvetlí pojmy bežným jazykom a nič nezapíše na disk.
+
+### Krok 2 — Režim Plan: navrhnite aplikáciu
+
+Prepnite na režim **Plan** a odošlite:
+
+```
+Naplánuj malú webovú aplikáciu "STU FEI Study Hours" pomocou nástroja Vite
+(čistý JavaScript, bez Reactu) a npm balíčka Chart.js.
+
+Používateľ zadá počet hodín štúdia pre každý deň týždňa (Mon–Sun)
+v siedmich číselných poliach a stĺpcový graf sa okamžite aktualizuje.
+Farba stĺpcov a nadpisu: modrá IBM Bob (#0f62fe).
+
+Priprav štruktúru súborov, zoznam npm balíčkov, ktoré treba nainštalovať,
+a príkazy na spustenie aplikácie.
+```
+
+**Pozorujte:** Bob v pláne vymenuje balíček `chart.js`, súbory projektu a príkazy `npm install` a `npm run dev` — ešte nič nevytvoril ani nenainštaloval.
+
+### Krok 3 — Režim Agent: vytvorte projekt
+
+1. Kliknite na **+ New task** a prepnite na režim **Agent**
+2. Odošlite tento prompt:
+
+```
+Implementuj plán "STU FEI Study Hours".
+Vytvor projekt Vite s čistým JavaScriptom v aktuálnom priečinku,
+nainštaluj balíček chart.js pomocou npm, vytvor sedem číselných polí
+(Mon–Sun) a stĺpcový graf, ktorý sa aktualizuje pri písaní.
+Použi modrú farbu IBM Bob (#0f62fe).
+Server zatiaľ nespúšťaj — po dokončení mi povedz príkaz na spustenie.
+```
+
+**Pozorujte:**
+
+- Bob spustí `npm create vite` a vytvorí kostru projektu
+- Spustí `npm install chart.js` — v `package.json` sa objaví nová položka a pribudne priečinok `node_modules/`
+- Vytvorí súbory so stránkou, štýlmi a kódom, ktorý z polí vykreslí graf
+- Pred každým príkazom si vyžiada povolenie — **prečítajte si príkaz** skôr, než kliknete na **Approve**. Príkazy `npm` sťahujú kód z internetu, preto sa oplatí vedieť, čo sa inštaluje.
+
+!!! tip "Prečo pri príkazoch nezapínať automatické schvaľovanie?"
+    Automatické schvaľovanie úprav súborov je pri malom projekte prijateľné. Spúšťanie príkazov a inštalácia balíčkov ale môže zmeniť váš počítač, preto si ich v tomto labe radšej schvaľujte ručne.
+
+### Krok 4 — Spustite ju
+
+1. Otvorte vstavaný terminál (**Terminal → New Terminal**) — spustí sa v priečinku projektu
+2. Spustite:
+
+```bash
+npm run dev
+```
+
+3. V termináli sa zobrazí riadok `Local: http://localhost:5173/`. Kliknite naň s klávesom `⌘` (macOS) alebo `Ctrl` (Windows, Linux), alebo ho skopírujte a vložte do panela s adresou vo svojom prehliadači. Ak je port 5173 obsadený, Vite vypíše iné číslo — použite to, ktoré vidíte v termináli.
+
+Zadajte do polí hodiny — graf by sa mal meniť okamžite.
+
+Terminál nechajte otvorený, kým aplikáciu používate. Server zastavíte klávesovou skratkou `Ctrl` + `C`.
+
+!!! tip "Niečo nefunguje?"
+    Skopírujte text chyby z terminálu a pošlite ho Bobovi v režime Agent: `"Pri spustení npm run dev sa zobrazila táto chyba: …"`. Ak terminál hlási `npm: command not found`, Node.js nie je nainštalovaný — vráťte sa k časti [Príprava](../setup.md#4-dalsie-poziadavky) a po inštalácii Boba reštartujte.
+
+### Krok 5 — Vylepšite ju jednou zmenou
+
+Server môže bežať ďalej — Vite po uložení súboru stránku sám obnoví. V režime **Agent** odošlite:
+
+```
+Pod grafom zobraz text "Spolu tento týždeň: X hodín", kde X je súčet všetkých
+siedmich polí. Ak je súčet aspoň 20, pridaj vedľa text "Cieľ splnený!".
+```
+
+Skontrolujte, či sa súčet mení pri písaní. Ak nie, popíšte Bobovi, čo vidíte.
+
+### Krok 6 — Režim Ask: pozrite sa, čo sa nainštalovalo
+
+Prepnite na režim **Ask**, kliknite na **+ New task** a odošlite:
+
+```
+Otvor @package.json. Vysvetli mi, ako keby som nikdy neprogramoval,
+čo znamenajú položky "dependencies" a "scripts". Potom mi povedz,
+prečo sa priečinok node_modules nenahráva do Gitu a ako ho niekto
+iný na svojom počítači obnoví.
+```
+
+**Pozorujte:** Bob vysvetlí, že `package.json` je „recept“ a `node_modules/` sa dá kedykoľvek znova vytvoriť príkazom `npm install`. Preto sa do Gitu nahráva len recept.
+
+!!! info "Prečo sa nepíše všetko od nuly?"
+    Knižnicu Chart.js napísali a udržiavajú tisíce hodín práce iných vývojárov. S npm ju získate jedným príkazom. Zároveň platí, že každý balíček je cudzí kód — inštalujte len balíčky, ktoré potrebujete, a preferujte tie, ktoré sú aktívne udržiavané.
+
+---
+
+
+## Lab B4 — Pripojte a rozšírte Galaxium Travels: lety s prestupmi
 
 **25 minút** · Vyžaduje dokončený Lab B1
 
@@ -165,7 +462,9 @@ Veľké jazykové modely sú **bezstavové** — každá nová konverzácia zač
 
 - [ ] Dokončený Lab B1 (režimy sú pochopené)
 - [ ] Nainštalovaný Python 3.8+
+- [ ] Nainštalovaný Node.js 20 LTS
 - [ ] Nainštalovaný a nakonfigurovaný Git — pozrite si [Príprava](../setup.md#4-dalsie-poziadavky)
+- [ ] Repozitár Galaxium Travels dostupný v `galaxium-travels/` (je súčasťou repozitára workshopu — samostatné klonovanie nie je potrebné)
 
 ### Krok 1 — Otvorte projekt a spustite aplikáciu
 
@@ -177,7 +476,7 @@ Veľké jazykové modely sú **bezstavové** — každá nová konverzácia zač
 
     `galaxium-travels/` je git submodul, preto je `--recurse-submodules` povinné — bez neho bude priečinok prázdny. Ak ste už naklonovali bez neho, spustite v repozitári `git submodule update --init`.
 
-2. V **IBM Bob** otvorte priečinok `galaxium-travels/` z naklonovaného repozitára (`bob-workshop-stu-fei/galaxium-travels`) ako svoj projekt (**File → Open Folder…**)
+2. V **IBM Bob** otvorte priečinok `galaxium-travels/` z naklonovaného repozitára (`bob-workshop-stu-fei/galaxium-travels`) ako svoj projekt (**File → Open Folder…**). Ak sa zobrazí Restricted Mode, kliknite na **Trust** (pozrite Lab B1, krok 1)
 3. Otvorte vstavaný terminál (**Terminal → New Terminal**) — spustí sa v priečinku `galaxium-travels/`
 4. Spustite:
 
@@ -290,9 +589,9 @@ Toto je **dôveruj, ale preveruj** — zdravý návyk pri každom agentickom ná
 
 ---
 
-## Lab B3 — Výber dátumu, zoradenie podľa ceny a rezervačný agent
+## Lab B5 — Výber dátumu, zoradenie podľa ceny a rezervačný agent
 
-**20 minút** · Vyžaduje dokončený Lab B2 · Aplikácia musí bežať
+**20 minút** · Vyžaduje dokončený Lab B4 · Aplikácia musí bežať
 
 ### Čo sa naučíte
 
@@ -322,8 +621,8 @@ Zoradenie implementuj celé v stave komponentu — žiadna externá knižnica na
 
 Overte, že kliknutie na tlačidlo zmení poradie výsledkov.
 
-!!! tip "Použite `@/path/to/file` na poskytnutie presného kontextu Bobovi"
-    Ak Bob potrebuje kontext z konkrétneho súboru, použite vo svojom prompte `@/booking_system_frontend/src/pages/Flights.tsx` namiesto popisovania súboru. Bob si ho prečíta priamo. Je to rýchlejšie než vkladanie kódu a vyhnete sa chybám pri kopírovaní.
+!!! tip "Použite `@path/to/file` na poskytnutie presného kontextu Bobovi"
+    Ak Bob potrebuje kontext z konkrétneho súboru, použite vo svojom prompte `@booking_system_frontend/src/pages/Flights.tsx` namiesto popisovania súboru. Bob si ho prečíta priamo. Je to rýchlejšie než vkladanie kódu a vyhnete sa chybám pri kopírovaní.
 
 ### Vylepšenie 3 — Medziplanetárny rezervačný agent (Plan → Agent)
 
@@ -368,7 +667,7 @@ Implementuj komponent BookingAgent, ktorý si práve naplánoval.
 | **Po veľkých zmenách spustite `/init` znova** | Udržiava AGENTS.md aktuálny, ako projekt rastie. |
 | **Skontrolujte pred schválením** | Prečítajte si každý navrhovaný príkaz pred kliknutím na Approve. Bob vie príkazy aj upraviť. |
 | **Buďte v promptoch konkrétni** | Pomenujte súbor, funkciu, obmedzenie. Vágne prompty dávajú vágny kód. |
-| **Používajte odkazy `@/file/path`** | Dajte Bobovi presný súbor, ktorý potrebuje, namiesto jeho popisovania. |
+| **Používajte odkazy `@file/path`** | Dajte Bobovi presný súbor, ktorý potrebuje, namiesto jeho popisovania. |
 
 ---
 
