@@ -2,11 +2,13 @@
 
 Welcome to the **IBM Bob Hands-On Lecture** at STU FEI! This is your complete guide — choose a track, follow the step-by-step instructions, and build real applications with IBM Bob.
 
+Instructions for installing Bob are in the [Setup](setup.md) section. To get started, complete at least steps 1–3. Step 4 is needed for the more advanced labs.
+
 ## Lecture format (90 minutes)
 
 | Part | Time | What happens |
 |---|---|---|
-| Lecture | ~30 min | Introduction to IBM Bob |
+| Lecture | ~30 min | [Introduction to AI agents and IBM Bob](https://tatianavybostok.github.io/Meet-IBM-Bob/) |
 | Hands-on part (optional) | ~60 min | We start together with the first lab of the 🟢 Beginner track. You can continue with the rest at your own pace — questions are welcome. |
 | Afterwards (optional) | on your own | You can also try the other labs at home, if you are interested. |
 
@@ -80,6 +82,7 @@ flowchart LR
 | | Link |
 |---|---|
 | **IBM Bob** | [bob.ibm.com](https://bob.ibm.com) |
+| **Lecture slides** | [Meet IBM Bob](https://tatianavybostok.github.io/Meet-IBM-Bob/) |
 | **Documentation** | [ibm.biz/bob-doc](https://ibm.biz/bob-doc) |
 | **Blog** | [bob.ibm.com/blog/getting-the-most-out-of-bob](https://bob.ibm.com/blog/getting-the-most-out-of-bob) |
 | **IBMid sign-up** | [ibm.com/account/reg](https://www.ibm.com/account/reg/us-en/signup?formid=urx-19776) |

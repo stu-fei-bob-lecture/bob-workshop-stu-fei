@@ -2,8 +2,7 @@
 
 Vitajte na praktickej prednáške **IBM Bob** na STU FEI! Toto je váš kompletný sprievodca — vyberte si úroveň, postupujte podľa podrobných inštrukcií a vytvorte reálne aplikácie s pomocou IBM Bob.
 
-!!! tip "Pred prednáškou"
-    Budeme radi, ak si pred prednáškou nájdete chvíľku a prejdete stránku [Príprava](setup.md). Ďakujeme!
+Inštrukcie na inštaláciu Boba nájdete v sekcii [Príprava](setup.md). Na začiatok stačí minimálne vykonať kroky 1–3. Krok 4 je potrebný pre náročnejšie laby.
 
 <figure markdown="span">
   ![QR kód na otvorenie tejto stránky](assets/qr-workshop-sk.svg){ width="200" }
@@ -14,7 +13,7 @@ Vitajte na praktickej prednáške **IBM Bob** na STU FEI! Toto je váš kompletn
 
 | Časť | Čas | Čo sa deje |
 |---|---|---|
-| Prednáška | cca 30 min | Úvod do IBM Bob |
+| Prednáška | cca 30 min | [Úvod do AI agentov a IBM Bob](https://tatianavybostok.github.io/Meet-IBM-Bob/) |
 | Praktická časť (voliteľné) | cca 60 min | Spoločne začneme prvým labom z úrovne 🟢 Beginner. V ostatných môžete pokračovať vlastným tempom — otázky sú vítané. |
 | Potom (voliteľné) | samostatne | Ďalšie laby si môžete podľa záujmu vyskúšať aj doma. |
 
@@ -88,6 +87,7 @@ flowchart LR
 | | Odkaz |
 |---|---|
 | **IBM Bob** | [bob.ibm.com](https://bob.ibm.com) |
+| **Prezentácia z prednášky** | [Meet IBM Bob](https://tatianavybostok.github.io/Meet-IBM-Bob/) |
 | **Dokumentácia** | [ibm.biz/bob-doc](https://ibm.biz/bob-doc) |
 | **Blog** | [bob.ibm.com/blog/getting-the-most-out-of-bob](https://bob.ibm.com/blog/getting-the-most-out-of-bob) |
 | **Registrácia IBMid** | [ibm.com/account/reg](https://www.ibm.com/account/reg/us-en/signup?formid=urx-19776) |
