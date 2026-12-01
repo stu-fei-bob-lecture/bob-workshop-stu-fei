@@ -22,9 +22,9 @@ Instructions for installing Bob are in the [Setup](setup.md) section. To get sta
 
     ---
 
-    **3 labs · No prior Bob experience needed**
+    **5 labs · No prior Bob experience needed**
 
-    Build a confetti welcome app, add layover support to a full-stack travel app, then wire up date pickers and a mock AI booking agent — touching **Ask**, **Plan**, and **Agent** modes throughout.
+    Build a confetti welcome app and a quiz, try your first npm project, add layover support to a full-stack travel app, then wire up date pickers and a mock AI booking agent — touching **Ask**, **Plan**, and **Agent** modes throughout.
 
     [:octicons-arrow-right-24: Start Beginner Track](labs/beginner.md)
 
@@ -52,7 +52,7 @@ Instructions for installing Bob are in the [Setup](setup.md) section. To get sta
 
     ---
 
-    **Open build · Optional · Self-paced, at home**
+    **Open build**
 
     Build **PocketLedger** — a full-stack personal finance tracker — using every Bob skill you've learned: `/init`, rules, a custom mode, and a complete GitHub issue-to-PR loop.
 

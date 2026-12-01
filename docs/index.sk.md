@@ -27,9 +27,9 @@ Inštrukcie na inštaláciu Boba nájdete v sekcii [Príprava](setup.md). Na za�
 
     ---
 
-    **3 laby · Nevyžadujú sa predchádzajúce skúsenosti s Bobom**
+    **5 labov · Nevyžadujú sa predchádzajúce skúsenosti s Bobom**
 
-    Vytvorte aplikáciu s konfetami, pridajte podporu medzipristátí do full-stack cestovnej aplikácie a integrujte výber dátumov spolu s mock AI rezervačným agentom — vyskúšate si režimy **Ask**, **Plan** a **Agent**.
+    Vytvorte aplikáciu s konfetami a kvíz, vyskúšajte si prvý projekt s npm, pridajte podporu medzipristátí do full-stack cestovnej aplikácie a integrujte výber dátumov spolu s mock AI rezervačným agentom — vyskúšate si režimy **Ask**, **Plan** a **Agent**.
 
     [:octicons-arrow-right-24: Začať úroveň Beginner](labs/beginner.md)
 
@@ -57,7 +57,7 @@ Inštrukcie na inštaláciu Boba nájdete v sekcii [Príprava](setup.md). Na za�
 
     ---
 
-    **Otvorený vývoj · Voliteľné · Vlastným tempom, doma · Inštrukcie v angličtine**
+    **Otvorený vývoj · Inštrukcie v angličtine**
 
     Vytvorte **PocketLedger** — full-stack aplikáciu na sledovanie osobných financií — s využitím všetkých schopností Boba, ktoré ste sa naučili: `/init`, pravidlá, vlastný režim a kompletný GitHub issue-to-PR cyklus.
 
