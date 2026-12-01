@@ -14,7 +14,7 @@ Inštrukcie na inštaláciu Boba nájdete v sekcii [Príprava](setup.md). Na za�
 | Časť | Čas | Čo sa deje |
 |---|---|---|
 | Prednáška | cca 30 min | [Úvod do AI agentov a IBM Bob](https://tatianavybostok.github.io/Meet-IBM-Bob/) |
-| Praktická časť (voliteľné) | cca 60 min | Spoločne začneme prvým labom z úrovne 🟢 Beginner. V ostatných môžete pokračovať vlastným tempom — otázky sú vítané. |
+| Praktická časť (voliteľné) | cca 60 min | Spoločne začneme prvým labom z úrovne 🟢 [Beginner](labs/beginner.md). V ostatných môžete pokračovať vlastným tempom — otázky sú vítané. |
 | Potom (voliteľné) | samostatne | Ďalšie laby si môžete podľa záujmu vyskúšať aj doma. |
 
 ---

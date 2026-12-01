@@ -9,7 +9,7 @@ Instructions for installing Bob are in the [Setup](setup.md) section. To get sta
 | Part | Time | What happens |
 |---|---|---|
 | Lecture | ~30 min | [Introduction to AI agents and IBM Bob](https://tatianavybostok.github.io/Meet-IBM-Bob/) |
-| Hands-on part (optional) | ~60 min | We start together with the first lab of the 🟢 Beginner track. You can continue with the rest at your own pace — questions are welcome. |
+| Hands-on part (optional) | ~60 min | We start together with the first lab of the 🟢 [Beginner](labs/beginner.md) track. You can continue with the rest at your own pace — questions are welcome. |
 | Afterwards (optional) | on your own | You can also try the other labs at home, if you are interested. |
 
 ---
